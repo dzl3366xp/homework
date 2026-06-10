@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI 编程辅助工具介绍.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+<link rel="stylesheet" href="file://d:\Project\test\test_project\custom-md.css" type="text/css">
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="ai-编程辅助工具--从注册到使用">AI 编程辅助工具 —— 从注册到使用</h1>
+<h2 id="一目的">一、目的</h2>
+<p>通过本资料，你将能够：</p>
+<ul>
+<li>了解主流的 AI 模型（DeepSeek、GPT、Claude 等）</li>
+<li>了解主流的 Agent，以及 Agent 与模型之间的关系</li>
+<li>了解主流的 AI 编程辅助工具（Claude Code、GitHub Copilot、Cline 等）</li>
+<li>掌握在 VS Code 插件中部署 AI 编程辅助工具的具体方法</li>
+</ul>
+<hr>
+<h2 id="二主流的-ai-模型">二、主流的 AI 模型</h2>
+<p>AI 模型是编程辅助工具的“大脑”，决定了理解代码和生成代码的质量。</p>
+<h3 id="21-主流模型概览">2.1 主流模型概览</h3>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>开发方</th>
+<th>核心特点</th>
+<th>代码能力</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DeepSeek-V4 / R1</strong></td>
+<td>深度求索</td>
+<td>开源、高性价比、1M 上下文</td>
+<td>★★★★★</td>
+</tr>
+<tr>
+<td><strong>GPT-5.5</strong></td>
+<td>OpenAI</td>
+<td>多模态、推理能力强</td>
+<td>★★★★★</td>
+</tr>
+<tr>
+<td><strong>Claude 4.6 Sonnet / Opus</strong></td>
+<td>Anthropic</td>
+<td>代码生成质量高、安全性强</td>
+<td>★★★★★</td>
+</tr>
+</tbody>
+</table>
+<h3 id="22-模型选型建议">2.2 模型选型建议</h3>
+<table>
+<thead>
+<tr>
+<th>使用场景</th>
+<th>推荐模型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>日常编程辅助（免费/低成本）</td>
+<td>DeepSeek-V4</td>
+</tr>
+<tr>
+<td>复杂代码生成与重构</td>
+<td>Claude 4.6 Sonnet、GPT-5.5</td>
+</tr>
+<tr>
+<td>需要深度推理（算法、调试）</td>
+<td>GPT-5.5、DeepSeek-R1</td>
+</tr>
+<tr>
+<td>隐私/离线环境</td>
+<td>DeepSeek（开源）</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="三agent-与模型的关系">三、Agent 与模型的关系</h2>
+<h3 id="31-核心区别">3.1 核心区别</h3>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>定义</th>
+<th>类比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>模型</strong></td>
+<td>根据输入预测输出的数学函数</td>
+<td>大脑（只有思考能力）</td>
+</tr>
+<tr>
+<td><strong>Agent</strong></td>
+<td>模型 + 工具 + 记忆 + 规划循环</td>
+<td>大脑 + 手 + 工具 + 计划表</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-主流编程-agent-对比">3.2 主流编程 Agent 对比</h3>
+<table>
+<thead>
+<tr>
+<th>Agent</th>
+<th>底层模型</th>
+<th>核心特点</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Claude Code</strong></td>
+<td>Claude 4.6 Sonnet</td>
+<td>终端内运行、文件读写、命令执行</td>
+<td>复杂编程任务自主完成</td>
+</tr>
+<tr>
+<td><strong>AutoGPT</strong></td>
+<td>GPT-5.5 / Claude</td>
+<td>规划-执行-反思循环</td>
+<td>实验性任务</td>
+</tr>
+<tr>
+<td><strong>Cline (prev. Claude Dev)</strong></td>
+<td>Claude / GPT / DeepSeek</td>
+<td>VS Code 插件、MCP 协议支持</td>
+<td>AI 辅助编码</td>
+</tr>
+</tbody>
+</table>
+<h3 id="33-agent-的基本架构">3.3 Agent 的基本架构</h3>
+<pre class="hljs"><code><div>┌─────────────────────────────────────────┐
+│              用户目标                    │
+└─────────────────┬───────────────────────┘
+                  ▼
+┌─────────────────────────────────────────┐
+│  规划模块：将大任务拆解为子任务            │
+└─────────────────┬───────────────────────┘
+                  ▼
+┌─────────────────────────────────────────┐
+│  模型（大脑）：理解、推理、生成            │
+└─────────────────┬───────────────────────┘
+                  ▼
+┌─────────────────────────────────────────┐
+│  工具使用：读写文件、执行命令、调用 API    │
+└─────────────────┬───────────────────────┘
+                  ▼
+┌─────────────────────────────────────────┐
+│  记忆模块：短期（对话）+ 长期（向量库）     │
+└─────────────────────────────────────────┘
+</div></code></pre>
+<hr>
+<h2 id="四主流-ai-编程辅助工具">四、主流 AI 编程辅助工具</h2>
+<h3 id="41-工具对比一览">4.1 工具对比一览</h3>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>类型</th>
+<th>底层模型</th>
+<th>代码补全</th>
+<th>对话式</th>
+<th>自主执行</th>
+<th>VS Code</th>
+<th>价格</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GitHub Copilot</strong></td>
+<td>插件</td>
+<td>GPT-5.5 / Codex</td>
+<td>✓</td>
+<td>✓</td>
+<td>✗</td>
+<td>✓</td>
+<td>$10/月</td>
+</tr>
+<tr>
+<td><strong>Claude Code</strong></td>
+<td>终端工具</td>
+<td>Claude 4.7</td>
+<td>✗</td>
+<td>✓</td>
+<td>✓</td>
+<td>有限</td>
+<td>API 按量</td>
+</tr>
+<tr>
+<td><strong>Cline</strong></td>
+<td>VS Code 插件</td>
+<td>可配置多模型</td>
+<td>✗</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>API 按量</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42-重点工具详解">4.2 重点工具详解</h3>
+<h4 id="github-copilot">GitHub Copilot</h4>
+<ul>
+<li><strong>特点</strong>：最成熟的代码补全工具，与 VS Code 深度集成</li>
+<li><strong>适合</strong>：日常编码加速、自动完成重复性代码</li>
+<li><strong>缺点</strong>：不擅长跨文件重构，不能执行命令</li>
+</ul>
+<h4 id="cline原名-claude-dev">Cline（原名 Claude Dev）</h4>
+<ul>
+<li><strong>特点</strong>：开源、支持任意模型、可执行终端命令、读写文件</li>
+<li><strong>适合</strong>：需要 Agent 能力的 VS Code 用户</li>
+<li><strong>优点</strong>：完全透明可见、可接入 DeepSeek 降低成本</li>
+</ul>
+<h4 id="claude-codeanthropic-官方">Claude Code（Anthropic 官方）</h4>
+<ul>
+<li><strong>特点</strong>：终端内运行的 Agent，可读/写/搜索文件，执行命令</li>
+<li><strong>适合</strong>：喜欢命令行的开发者、复杂任务自动化</li>
+</ul>
+<hr>
+<h2 id="五vs-code-插件部署指南">五、VS Code 插件部署指南</h2>
+<h3 id="51-准备工作">5.1 准备工作</h3>
+<ol>
+<li><strong>安装 VS Code</strong>（如未安装）：code.visualstudio.com</li>
+<li><strong>获取 API Key</strong>（任选其一）：
+<ul>
+<li>DeepSeek：platform.deepseek.com 注册 → 创建 API Key</li>
+<li>OpenAI：platform.openai.com → 需充值</li>
+<li>Anthropic：console.anthropic.com → 需申请</li>
+</ul>
+</li>
+</ol>
+<h3 id="52-方案一安装-cline推荐">5.2 方案一：安装 Cline（推荐）</h3>
+<h4 id="步骤-1安装插件">步骤 1：安装插件</h4>
+<ul>
+<li>打开 VS Code → 扩展商店（Ctrl+Shift+X）</li>
+<li>搜索 <code>Cline</code>（或 <code>claude dev</code>）</li>
+<li>点击 <strong>Install</strong></li>
+</ul>
+<h4 id="步骤-2配置-api">步骤 2：配置 API</h4>
+<ul>
+<li>打开 Cline 侧边栏（左侧图标）</li>
+<li>点击设置图标 ⚙️</li>
+<li>选择模型提供商：</li>
+</ul>
+<p><strong>以 DeepSeek 为例（低成本）：</strong></p>
+<pre class="hljs"><code><div>API Provider: OpenAI Compatible
+Base URL: https://api.deepseek.com
+Model ID: deepseek-chat
+API Key: [粘贴你的 DeepSeek API Key]
+</div></code></pre>
+<p><img src="assets/image-2.png" alt="alt text"></p>
+<p><strong>以 OpenAI 为例：</strong></p>
+<pre class="hljs"><code><div>API Provider: OpenAI
+Model ID: gpt-4o
+API Key: [粘贴你的 OpenAI API Key]
+</div></code></pre>
+<h4 id="步骤-3开始使用">步骤 3：开始使用</h4>
+<ul>
+<li>在 Cline 对话框中输入任务，例如：
+<ul>
+<li>“帮我创建一个 Python 的快速排序函数”</li>
+<li>“分析当前打开的 main.py 并指出潜在问题”</li>
+<li>“创建一个简单的 Express 服务器”</li>
+</ul>
+</li>
+</ul>
+<p><img src="assets/image.png" alt="alt text"></p>
+<p><img src="assets/image-1.png" alt="alt text"></p>
+<h3 id="53-方案二安装-github-copilot">5.3 方案二：安装 GitHub Copilot</h3>
+<h4 id="步骤-1安装与登录">步骤 1：安装与登录</h4>
+<ul>
+<li>搜索 <code>GitHub Copilot</code> → Install</li>
+<li>按提示登录 GitHub 账号</li>
+<li>确认订阅（首次使用有 30 天试用）</li>
+</ul>
+<h4 id="步骤-2常用操作">步骤 2：常用操作</h4>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>代码补全</td>
+<td>输入时自动出现，按 Tab 接受</td>
+</tr>
+<tr>
+<td>生成代码</td>
+<td>输入注释描述需求，回车</td>
+</tr>
+<tr>
+<td>内联对话</td>
+<td>Ctrl + I（Windows/Linux）或 Cmd + I（Mac）</td>
+</tr>
+<tr>
+<td>侧边栏对话</td>
+<td>Ctrl + Shift + I</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="六实战完成你的第一个任务">六、实战：完成你的第一个任务</h2>
+<h3 id="场景用-cline--deepseek-创建一个天气查询小工具">场景：用 Cline + DeepSeek 创建一个天气查询小工具</h3>
+<ol>
+<li><strong>打开 Cline</strong>：VS Code 左侧图标</li>
+<li><strong>输入指令</strong>：<pre class="hljs"><code><div>帮我创建一个 Python 脚本 weather.py，功能如下：
+1. 使用 requests 库调用免费的天气 API（如 wttr.in）
+2. 接受城市名作为命令行参数
+3. 打印温度和天气状况
+4. 处理网络错误和无效城市名
+</div></code></pre>
+</li>
+<li><strong>观察 Agent 工作</strong>：
+<ul>
+<li>Cline 会创建文件</li>
+<li>写入代码</li>
+<li>提示你安装依赖（如 requests）</li>
+</ul>
+</li>
+<li><strong>运行验证</strong>：<pre class="hljs"><code><div>python weather.py Beijing
+</div></code></pre>
+</li>
+</ol>
+<h2 id="七课后作业">七、课后作业</h2>
+<h3 id="本地自行配置小龙虾例如qclaw-openclaw尝试与-ai-进行交互">本地自行配置小龙虾（例如QClaw， OpenClaw），尝试与 AI 进行交互。</h3>
+<ul>
+<li>
+<p><strong>达成目的</strong>：</p>
+<ul>
+<li>加深对提示词（Prompt）编辑与使用的理解</li>
+<li>学习如何将需求清晰描述，澄清指令内容，将自然语言精准转化为 AI 可执行的指令</li>
+<li>了解 AI 智能体（Agent）的关键概念，包括工具（Tool）和技能（Skill）</li>
+</ul>
+</li>
+<li>
+<p><strong>实现功能</strong>：</p>
+<ul>
+<li>尝试让 Claw 定时发送每日上海天气预报</li>
+<li>尝试使用 Claw 进行自动化 Git 代码版本管理操作：
+<ul>
+<li>Fork <a href="https://github.com/dzl3366xp/homework">远端教学仓库</a>（Repository）到你的GitHub 账户</li>
+<li>将本地任意内容的文本文件推送（Push）到远程仓库</li>
+<li>创建符合 GitHub 规范的 Pull Request 并提交代码合并请求</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<hr>
+
+</body>
+</html>
